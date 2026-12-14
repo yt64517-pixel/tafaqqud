@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="artifact-thumbnail" href="thumb.jpg"><title>الأمن الميداني في أبواب الحرمين</title>
+<meta name="claude:search" content="منصة تعلّم بشكل LMS لدورة الأمن الميداني في أبواب الحرمين. قائمة جانبية بالمحطات والمهارات مع شريط تقدّم وعلامات إكمال، وعارض يفتح المقدمة وأنشطة SCORM لكل مهارة. تصميم داكن بلمسات ذهبية.">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--bg:#0b0b0c;--pan:#161617;--row:#202022;--ink:#f3efe6;--mut:#9a958b;--gold:#d8a93b;--ok:#22c55e;--line:#2a2a2c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Bukra','Noto Kufi Arabic',sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:start}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-columns:360px minmax(0,1fr);gap:14px;height:100%;padding:14px}
+.side{background:var(--pan);border-radius:18px;padding:22px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:6px}.side>*{flex:none}
+.side h1{font-size:19px;line-height:1.4;margin:0 6px 12px}
+.bar{height:7px;border-radius:9px;background:#3a3a3d;margin:0 6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:9px;transition:width .5s}
+.stat{display:flex;justify-content:space-between;color:var(--mut);font-size:13px;margin:8px 6px 14px}
+.it{display:flex;align-items:center;gap:12px;width:100%;padding:12px 12px;border-radius:14px;min-height:56px}
+.it:hover{background:var(--row)}
+.it.on{background:#29261f;box-shadow:inset 0 0 0 1px #5a4a22}
+.ic{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:2px solid #77736b}
+.ic svg{width:13px;height:13px}
+.ic.done{background:var(--ok);border-color:var(--ok)}
+.tx{flex:1}
+.tx b{display:block;font-weight:600;font-size:15px}
+.tx small{color:var(--mut);font-size:12.5px}
+.grp{display:flex;align-items:center;gap:10px;width:100%;background:var(--row);border-radius:14px;padding:12px 14px;margin-top:8px;min-height:50px}
+.grp .tx b{font-size:15px}
+.dot{flex:none;width:10px;height:10px;border-radius:50%}
+.chev{flex:none;transition:transform .25s;opacity:.8}
+.grp[aria-expanded=false] .chev{transform:rotate(180deg)}
+.sub{display:flex;flex-direction:column;gap:2px;padding-inline-start:10px}
+.sub[hidden]{display:none}
+.soon{font-size:11.5px;color:#c9b27a;background:#2d2717;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.grp.dis{opacity:.62;cursor:default}
+.main{background:#000;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.stage{flex:1;display:grid;place-items:center;padding:12px}
+.frame{width:100%;max-height:100%;aspect-ratio:16/9;max-width:calc((100vh - 120px)*16/9);background:#000 url(thumb.jpg) center/cover;border-radius:12px;overflow:hidden;position:relative}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.foot{display:flex;align-items:center;gap:12px;padding:12px 18px;border-top:1px solid var(--line);background:#0f0f10}
+.foot b{flex:1;font-weight:600}
+.nx{background:var(--gold);color:#1a1406;border-radius:22px;padding:9px 20px;font-weight:700}
+.nx[disabled]{opacity:.35;cursor:default}
+.welcome{text-align:center;padding:30px;max-width:520px}
+.welcome h2{font-size:30px;line-height:1.2;margin:0 0 10px}
+.welcome p{color:var(--mut);margin:0 0 20px}
+@media(max-width:900px){body{overflow:auto}.app{grid-template-columns:1fr;height:auto}.side{max-height:none}.frame{max-width:100%}}
+#donebn{display:flex;align-items:center;gap:10px;margin:4px 0 14px;padding:10px 12px;border-radius:12px;background:rgba(216,169,59,.14);border:1px solid rgba(216,169,59,.45);color:#f3dfa8;font-size:14px}#donebn[hidden]{display:none}#donebn .ic{width:22px;height:22px;flex:none}
+.dot.ok{display:grid;place-items:center;width:18px;height:18px}.dot.ok svg{width:11px;height:11px}.gdone small{color:#e6c46e}
+#toast{position:absolute;top:16px;left:50%;transform:translate(-50%,-20px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:10px;background:rgba(20,16,6,.85);border:1px solid rgba(216,169,59,.6);color:#f3dfa8;padding:10px 18px;border-radius:24px;font-size:14px;transition:.35s;z-index:5;box-shadow:0 0 18px rgba(216,169,59,.35)}#toast.on{opacity:1;transform:translate(-50%,0)}#toast svg{width:14px;height:14px;background:#2f9e5b;border-radius:50%;padding:3px}
+</style>
+<div class="app">
+ <aside class="side" aria-label="محتوى الدورة">
+  <h1>الأمن الميداني في أبواب الحرمين</h1>
+  <div class="bar"><i id="pb"></i></div>
+  <div class="stat"><span id="cnt"></span><span id="pct"></span></div>
+  <div id="donebn" hidden><span class="ic done"><svg viewBox="0 0 12 12"><path d="M2 6.3l2.6 2.6L10 3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>أكملت محطة التفقّد كاملة</b></div>
+  <nav id="nav"></nav>
+ </aside>
+ <main class="main">
+  <div class="stage"><div class="frame" id="fr"><div class="welcome" id="wel" style="position:absolute;inset:0;display:grid;place-items:center;margin:auto"><div><h2>رحلة المراقب الميداني</h2><p>من الرصد إلى المتابعة. ابدأ بالمقدمة، ثم افتح مهارات كل محطة بالترتيب.</p><button class="nx" id="go">ابدأ المقدمة</button></div></div></div></div>
+  <div id="toast"></div><div class="foot"><b id="cur">اختر درساً من القائمة</b><button class="nx" id="next" disabled>التالي</button></div>
+ </main>
+</div>
+<script>
+{
+const ITEMS=[
+ {id:'intro',t:'المقدمة',k:'فيديو تفاعلي',src:'01_Tafaqqud_Intro.html'},
+ {grp:'s1',t:'المحطة 1 · التفقّد',c:'#d8a93b',kids:[
+  {id:'s1a',t:'تأمين التغطية قبل الدورية',k:'نشاط SCORM · المهارة 1',src:'02_Tafaqqud_S1_Coverage.html'},
+  {id:'s1b',t:'التفقّد المنهجي بالقائمة الستة',k:'نشاط SCORM · المهارة 2',src:'03_Tafaqqud_S2_SixElements.html'},
+  {id:'s1c',t:'التسجيل الفوري',k:'نشاط SCORM · المهارة 3',src:'04_Tafaqqud_S3_Logging.html'},
+  {id:'s1f',t:'فيلم التصرفات الصحيحة',k:'',src:'HTML2_Tafaqqud_Film.html'},
+  {id:'s1s',t:'ملخص مهارة التفقّد',k:'بطاقات الملخص',src:'05_Tafaqqud_Summary_Cards.html'}]},
+ {grp:'s2',t:'المحطة 2 · التصنيف',c:'#5b9bd5',soon:1},
+ {grp:'s3',t:'المحطة 3 · الإبلاغ',c:'#e07a5f',soon:1},
+ {grp:'s4',t:'المحطة 4 · التوثيق',c:'#81b29a',soon:1},
+ {grp:'s5',t:'المحطة 5 · المتابعة',c:'#b38bd6',soon:1}
+];
+const LIST=[];ITEMS.forEach(x=>x.kids?LIST.push(...x.kids):x.src&&LIST.push(x));
+const K='tafaqqud_lms_v2';let S={done:{},open:{s1:1}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+let cur=null;
+const chk='<svg viewBox="0 0 12 12"><path d="M2 6.3l2.6 2.6L10 3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const play='<svg viewBox="0 0 12 12"><path d="M4 2.5v7l6-3.5z" fill="#cfcac0"/></svg>';
+const chev='<svg class="chev" width="14" height="14" viewBox="0 0 14 14"><path d="M3 9l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+const row=x=>`<button class="it${cur===x.id?' on':''}" data-id="${x.id}"><span class="ic${S.done[x.id]?' done':''}">${S.done[x.id]?chk:play}</span><span class="tx"><b>${x.t}</b></span></button>`;
+function draw(){
+ const nav=document.getElementById('nav');
+ nav.innerHTML=ITEMS.map(x=>{
+  if(!x.grp)return row(x);
+  if(x.soon)return `<div class="grp dis"><span class="dot" style="background:${x.c}"></span><span class="tx"><b>${x.t}</b></span><span class="soon">تحت الإنشاء</span></div>`;
+  const o=!!S.open[x.grp],n=x.kids.filter(k=>S.done[k.id]).length;
+  const all=n===x.kids.length;return `<button class="grp${all?' gdone':''}" data-g="${x.grp}" aria-expanded="${o}"><span class="dot${all?' ok':''}" style="background:${x.c}">${all?chk:''}</span><span class="tx"><b>${x.t}</b><small>${all?'المحطة مكتملة ✓':n+' من '+x.kids.length+' مكتمل'}</small></span>${chev}</button><div class="sub" ${o?'':'hidden'}>${x.kids.map(row).join('')}</div>`;
+ }).join('');
+ const d=LIST.filter(x=>S.done[x.id]).length,p=Math.round(d/LIST.length*100);
+ document.getElementById('pb').style.width=p+'%';
+ document.getElementById('cnt').textContent=`${d} من ${LIST.length} دروس`;
+ document.getElementById('pct').textContent=`${p}% مكتمل`;const fin=d===LIST.length;document.body.classList.toggle('alldone',fin);const bn=document.getElementById('donebn');if(bn)bn.hidden=!fin;
+ const i=LIST.findIndex(x=>x.id===cur);document.getElementById('next').disabled=!(i>=0&&i<LIST.length-1);
+}
+function toast(x){if(!x)return;const t=document.getElementById('toast');t.innerHTML=chk+'<span>اكتمل: '+x.t+'</span>';t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2800);}
+function open(id){
+ const x=LIST.find(z=>z.id===id);if(!x)return;cur=id;
+ const g=ITEMS.find(z=>z.kids&&z.kids.includes(x));if(g){S.open[g.grp]=1;save();}
+ const fr=document.getElementById('fr');
+ fr.innerHTML=`<iframe src="${x.src}" title="${x.t}" allow="autoplay; fullscreen"></iframe>`;
+ document.getElementById('cur').textContent=x.t;draw();
+}
+// SCORM 2004 API for the module in the frame
+window.API_1484_11={
+ Initialize:()=>'true',Terminate:()=>'true',Commit:()=>'true',
+ GetValue:k=>k==='cmi.completion_status'&&cur&&S.done[cur]?'completed':'',
+ SetValue:(k,v)=>{if(k==='cmi.completion_status'&&v==='completed'&&cur&&!S.done[cur]){S.done[cur]=1;save();draw();toast(LIST.find(z=>z.id===cur));}return 'true'},
+ GetLastError:()=>'0',GetErrorString:()=>'',GetDiagnostic:()=>''
+};
+document.getElementById('nav').addEventListener('click',e=>{
+ const g=e.target.closest('[data-g]');if(g){const k=g.dataset.g;S.open[k]=S.open[k]?0:1;save();draw();return;}
+ const it=e.target.closest('[data-id]');if(it)open(it.dataset.id);
+});
+document.getElementById('next').addEventListener('click',()=>{const i=LIST.findIndex(x=>x.id===cur);if(i>=0&&LIST[i+1])open(LIST[i+1].id)});
+window.lmsNext=()=>{const i=LIST.findIndex(x=>x.id===cur);if(i>=0&&LIST[i+1])open(LIST[i+1].id)};
+document.getElementById('go').addEventListener('click',()=>open('intro'));
+window.addEventListener('message',e=>{const f=document.querySelector('#fr iframe');if(!f||e.source!==f.contentWindow||!e.data||!e.data.tafaqqud)return;
+ if(e.data.tafaqqud==='completed'&&cur&&!S.done[cur]){S.done[cur]=1;save();draw();toast(LIST.find(z=>z.id===cur));}
+ if(e.data.tafaqqud==='next'){const i=LIST.findIndex(x=>x.id===cur);if(i>=0&&LIST[i+1])open(LIST[i+1].id);}});
+draw();
+window.addEventListener('load',()=>{const q=['fonts.css',...LIST.map(x=>x.src)];let i=0;const nx=()=>{if(i>=q.length)return;fetch(q[i++],{cache:'force-cache'}).then(r=>r.blob()).catch(()=>{}).finally(nx);};setTimeout(nx,400);});
+}
+</script>
+</body>
+</html>
